@@ -1,36 +1,52 @@
 from generator import Generator
+from difficulty import DifficultyClassifier
 from solver import Solver
-from validator import Validator
+from time import perf_counter
 
 
 def main() -> None:
 
-    puzzle, solution = Generator.generate("easy")
+    for difficulty in ("easy", "medium", "hard"):
 
-    print("Generated Sudoku Puzzle:")
-    puzzle.display()
+        print(f"\n{'=' * 30}")
+        print(f"Requested difficulty: {difficulty}")
 
-    print("\nOriginal Solution:")
-    solution.display()
+        start = perf_counter()
 
-    clues = sum(
-        value != 0
-        for row in puzzle.grid
-        for value in row
-    )
+        try:
+            puzzle, solution = Generator.generate(
+                difficulty
+            )
 
-    print(f"\nRemaining clues: {clues}")
-    print(f"Empty cells: {36 - clues}")
+        except RuntimeError as error:
+            print(error)
+            continue
 
-    print(
-        "Unique solution:",
-        Solver.count_solutions(puzzle) == 1
-    )
+        elapsed = perf_counter() - start
 
-    print(
-        "Valid solution:",
-        Validator.is_complete(solution)
-    )
+        actual = DifficultyClassifier.classify(puzzle)
+
+        clues = sum(
+            value != 0
+            for row in puzzle.grid
+            for value in row
+        )
+
+        print(f"Actual difficulty: {actual.value}")
+        print(f"Remaining clues: {clues}")
+        print(f"Empty cells: {puzzle.size ** 2 - clues}")
+        print(f"Generation time: {elapsed:.4f}s")
+
+        print(
+            "Unique solution:",
+            Solver.count_solutions(puzzle) == 1
+        )
+
+        print("\nPuzzle:")
+        puzzle.display()
+
+        print("\nSolution:")
+        solution.display()
 
 
 if __name__ == "__main__":
