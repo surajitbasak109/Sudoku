@@ -1,0 +1,59 @@
+/* ==========================================
+   Dialogs
+   ========================================== */
+
+QDialog,
+QMessageBox,
+QInputDialog {
+    background-color: #F3F7FB;
+    color: #243B53;
+}
+
+QDialog QLabel,
+QMessageBox QLabel,
+QInputDialog QLabel {
+    background-color: transparent;
+    color: #243B53;
+    font-size: 14px;
+}
+
+QDialog QPushButton,
+QMessageBox QPushButton,
+QInputDialog QPushButton {
+    background-color: #E0EDF7;
+    color: #243B53;
+    border: 1px solid #B8CEDF;
+    border-radius: 6px;
+    min-width: 80px;
+    padding: 10px 16px;
+}
+
+QDialog QPushButton:hover {
+    background-color: #C5E0F3;
+}
+
+QDialog QPushButton:pressed {
+    background-color: #A6CCE8;
+}
+
+QDialog QPushButton:default {
+    background-color: #245A83;
+    color: #FFFFFF;
+    border: 1px solid #245A83;
+}
+
+QDialog QComboBox,
+QDialog QLineEdit {
+    background-color: #FFFFFF;
+    color: #243B53;
+    border: 1px solid #B8CEDF;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #243B53;
+    selection-background-color: #245A83;
+    selection-color: #FFFFFF;
+}

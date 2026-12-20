@@ -1,53 +1,42 @@
-from generator import Generator
-from difficulty import DifficultyClassifier
-from solver import Solver
-from time import perf_counter
+import sys
+from pathlib import Path
+
+from PySide6.QtWidgets import QApplication, QMessageBox
+
+from ui import SudokuWindow
 
 
-def main() -> None:
+def main() -> int:
 
-    for difficulty in ("easy", "medium", "hard"):
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    app.setApplicationName("Sudoku")
+    app.setApplicationName("Sudoku")
 
-        print(f"\n{'=' * 30}")
-        print(f"Requested difficulty: {difficulty}")
+    stylesheet = (
+        Path(__file__).parent / "ui" / "styles.qss"
+    )
 
-        start = perf_counter()
-
-        try:
-            puzzle, solution = Generator.generate(
-                difficulty
-            )
-
-        except RuntimeError as error:
-            print(error)
-            continue
-
-        elapsed = perf_counter() - start
-
-        actual = DifficultyClassifier.classify(puzzle)
-
-        clues = sum(
-            value != 0
-            for row in puzzle.grid
-            for value in row
+    if stylesheet.exists():
+        app.setStyleSheet(
+            stylesheet.read_text(encoding="utf-8")
         )
 
-        print(f"Actual difficulty: {actual.value}")
-        print(f"Remaining clues: {clues}")
-        print(f"Empty cells: {puzzle.size ** 2 - clues}")
-        print(f"Generation time: {elapsed:.4f}s")
+    try:
+        window = SudokuWindow()
 
-        print(
-            "Unique solution:",
-            Solver.count_solutions(puzzle) == 1
+    except RuntimeError as error:
+
+        QMessageBox.critical(
+            None, "Startup Error", str(error)
         )
 
-        print("\nPuzzle:")
-        puzzle.display()
+        return 1
 
-        print("\nSolution:")
-        solution.display()
+    window.show()
+
+    return app.exec()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
